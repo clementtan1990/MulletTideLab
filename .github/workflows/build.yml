@@ -1,42 +1,86 @@
 name: Rebuild Tide Lab
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '15 1 * * *'
+
 permissions:
   contents: write
   pages: write
   id-token: write
+
 concurrency:
   group: tide-lab
   cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Install harmonic engine dependencies
-        run: python -m pip install -r requirements.txt
-        continue-on-error: true
-      - run: python src/build.py
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build Tide Lab
+        run: python src/build.py
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      - run: |
-          git config user.name 'tide-lab-bot'
-          git config user.email 'tide-lab-bot@users.noreply.github.com'
-          git add data
-          if ! git diff --cached --quiet; then git commit -m 'Update tide cache and catch review queue'; git push; fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Verify generated website
+        run: |
+          ls -lah docs/
+          test -s docs/index.html
+          test -s docs/data.json
+          python -m json.tool docs/data.json > /dev/null
+
+      - name: Save updated data
+        run: |
+          git config user.name "tide-lab-bot"
+          git config user.email "tide-lab-bot@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update catch and tide data"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: docs
-      - uses: actions/deploy-pages@v4
-        id: deploy
+          name: github-pages
+          path: docs/
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
