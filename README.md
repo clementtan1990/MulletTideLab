@@ -1,13 +1,20 @@
-# Mullet Tide Lab SG MVP
+# Mullet Tide Lab SG v0.4
 
-Create an empty GitHub repository with main branch. Extract this ZIP, open a terminal in the extracted directory, then `git init`, `git add .`, `git commit -m "Initial MVP"`, `git branch -M main`, `git remote add origin https://github.com/YOURNAME/YOURREPO.git`, `git push -u origin main`. Enable Settings > Pages > GitHub Actions. In Settings > Actions > General allow read/write workflow permissions if required. Run Actions > Rebuild Tide Lab manually. Private Pages requires eligible GitHub plan; Pages may be public even for private repositories. Published JSON contains catch timestamps and locations; obtain consent before deployment. No original photos included. Public repositories expose all future uploads; use private repo for photos.
+Read-only GitHub Pages site: Forecast and Research. C and M curate the catch register in GitHub; no public administrative controls or row-status workflow.
 
-Optional photo recognition: add OPENAI_API_KEY in Settings > Secrets and variables > Actions. API charges separate. Upload via dashboard link (GitHub authenticated upload). New photos are hashed, extracted and saved as review rows; edit catches.csv to approve, set region and session ID. Without key manually enter records. Failed extraction retries next build. Never commit API keys. Database editing uses GitHub CSV editor, not inline write API.
+## Install or replace existing repository
+1. Unzip this complete repository. If upgrading, back up your current data/catches.csv, photos, manual tide CSVs and caches. This release ships the original 36 records; merge any newer records you have added, using the new CSV header (no status column).
+2. Commit the contents at repository root on main, including the hidden .github/workflows/build.yml. Do not upload the zip itself. Use GitHub Desktop or manually create/replace that YAML in the web editor if hidden files are skipped.
+3. Settings > Pages > Source: GitHub Actions. Private repository Pages requires an eligible plan and can still publish a public website. Keep original images private and check contributors' consent and source terms before public publication.
+4. Settings > Secrets and variables > Actions: optional OPENAI_API_KEY for automatic photo extraction (separate API charges). Existing secret stays intact on upgrade.
+5. Actions > Rebuild Tide Lab > Run workflow. The workflow also runs on commits and daily at 09:15 SGT (subject to scheduling delays).
+6. Settings > Pages > Visit site.
 
-Daily build requests NEA archive months via SGTideTimings (Singapore Open Data Licence v1.0); source station not independently confirmed. Missing dates remain unavailable; no fabricated data. Cached past months are retained. Delete a cached month to refresh. Forecast covers only returned data; current and next month requested. Manual extrema CSV supports Tanjong Pagar only; include surrounding dates for complete curves. No annual PDF parser. No true current stream data. Mainland records retained but not enriched with offshore feed. Research uses approved DSM and session weighting, separates source series. No validated predictive score or effort adjustment. Archive representation appears only after 10 matched sessions; it is descriptive, not probability. NSRCC year/hookup and unknown location remain review. Imputed Martin record excluded. 2024 hourly screenshot match is hardcoded as a seed and should be replaced by a general hourly importer in later version.
+Local offline test: `python src/build.py --offline` then `python -m http.server 8000 --directory docs` and open http://localhost:8000. For live build: `pip install -r requirements.txt` then `python src/build.py`.
 
-Local: Python 3.10+ standard library only. `python src/build.py --offline` then `python -m http.server 8000 --directory docs`. Live build: `python src/build.py`. Source feed availability and live API/GitHub deployment not verified here. GitHub Pages URLs assume project repository and main branch. Not for navigation.
-
-## Day-to-day use
-
-See [OPERATIONS.md](OPERATIONS.md) for the full operator guide: photo uploads, catch approval, manual corrections, tide imports, scheduled refreshes and troubleshooting. The angler field uses only `C` or `M`. Upload photos into `photos/inbox/C/` or `photos/inbox/M/` respectively; new records inherit that initial. Session IDs should use initials rather than names. The dashboard publishes a hashed session identifier.
+## Data and model
+- 36 original records: 34 DSM, 2 milkfish. Every curated row is included in relevant descriptive analysis. Offshore = Hantu + St John's/Lazarus/Kusu. Mainland = Changi/NSRCC; unknown locations are counted globally but cannot be assigned to a region. DSM and milkfish are not combined for DSM research.
+- Forecast auto-selects a complete official series first, then validated harmonic series, then supplied extrema; does not interpolate across sources. Missing complete days are greyed out. Seed cache: MSS December 2026, 120 extrema, source https://www.weather.gov.sg/weather-astronomical-and-tidal-information-monthly-data (transcribed 11 Dec 2026, MPA Chart Datum, station unspecified). First/last dates may lack adjacent extrema. Live retrieval and redistribution permission are not verified. Check publisher terms before public deployment.
+- TICON-4 approximate harmonic proxy retained, pending numerical validation; rejects predictions if small pilot checks fail. The official table is not assumed to match the offshore station for historical research. No actual current-speed predictions.
+- Research recalculates from scratch on each run. Catch-time matches and daily tidal ranges are distinct. Harmonic matches use angler/date session weighting; manual and harmonic evidence shown separately. No effort denominator, no calibrated catch probability. Do not use for navigation.
+- See OPERATIONS.md for maintenance.
