@@ -1,0 +1,37 @@
+catch_id,angler,timestamp_sgt,species,location,region,session_id,photo,status,notes
+M001,M,2021-04-28 15:40,DSM,St Johns,core,M-2021-04-28,,approved,
+M002,M,2021-05-28 11:32,DSM,Kusu,core,M-2021-05-28,,approved,
+M003,M,2021-05-28 12:51,DSM,Kusu,core,M-2021-05-28,,approved,
+M004,M,2021-06-03 15:16,DSM,Kusu,core,M-2021-06-03,,approved,
+M005,M,2021-06-06 15:04,DSM,Hantu Kecil,western,M-2021-06-06,,approved,
+M006,M,2021-06-13 09:37,DSM,Lazarus,core,M-2021-06-13,,approved,
+M007,M,2021-06-13 15:25,DSM,St Johns,core,M-2021-06-13,,approved,
+M008,M,2021-06-20 08:51,DSM,Lazarus,core,M-2021-06-20,,approved,
+M009,M,2021-06-20 11:04,DSM,Lazarus,core,M-2021-06-20,,approved,
+M010,M,2021-06-28 08:43,DSM,Lazarus,core,M-2021-06-28,,approved,
+M011,M,2021-07-13 15:11,DSM,Hantu Kecil,western,M-2021-07-13,,approved,
+M012,M,2021-07-26 14:47,DSM,Hantu Kecil,western,M-2021-07-26,,approved,
+M013,M,2021-07-26 13:34,DSM,Hantu Kecil,western,M-2021-07-26,,approved,
+M014,M,2021-08-15 15:09,DSM,Hantu Kecil,western,M-2021-08-15,,approved,
+M015,M,2021-08-29 16:09,DSM,Hantu Kecil,western,M-2021-08-29,,approved,
+M016,M,2022-02-02 14:32,DSM,Changi,eastern,M-2022-02-02,,approved,
+M017,M,2022-04-15 09:41,DSM,Hantu Besar,western,M-2022-04-15,,approved,
+M018,M,2022-04-15 14:28,DSM,Hantu Kecil,western,M-2022-04-15,,approved,
+M019,M,2022-04-15 15:37,DSM,Hantu Kecil,western,M-2022-04-15,,approved,
+M020,M,2022-05-15 09:43,DSM,Hantu Besar,western,M-2022-05-15,,approved,
+M021,M,2022-05-15 09:43,DSM,Hantu Kecil,western,M-2022-05-15,,excluded,"Original displayed 19:05 rejected by user; 09:43 imputed from M020 same date, different location. Exclude from primary time-based analysis; sensitivity only."
+M022,M,2022-10-16 12:12,DSM,Hantu Besar,western,M-2022-10-16,,approved,Distinct fish confirmed by user; year confirmed where applicable.
+M023,M,2022-10-16 12:15,DSM,Hantu Besar,western,M-2022-10-16,,approved,Distinct fish confirmed by user; year confirmed where applicable.
+M024,M,2022-12-26 10:59,DSM,Hantu Besar,western,M-2022-12-26,,approved,
+M025,M,2022-12-26 16:08,DSM,Hantu Kecil,western,M-2022-12-26,,approved,
+M026,M,2024-10-31 14:28,DSM,Hantu Besar,western,M-2024-10-31,,approved,
+M027,M,2025-09-05 12:38,DSM,St Johns,core,M-2025-09-05,,approved,
+M028,M,2025-09-19 12:47,DSM,St Johns,core,M-2025-09-19,,approved,
+M029,M,2026-08-16 13:54,DSM,Hantu Besar,western,M-2026-08-16,,approved,Distinct fish confirmed by user; year confirmed where applicable.
+M030,M,2026-08-15 17:40,DSM,Hantu Kecil,western,M-2026-08-15,,approved,Distinct fish confirmed by user; year confirmed where applicable.
+C001,C,2025-09-19 14:25,Milkfish,St Johns,core,C-2025-09-19,,approved,
+C002,C,2025-10-20 17:54,DSM,Changi,eastern,C-2025-10-20,,approved,
+C003,C,2025-11-25 13:43,Milkfish,St Johns,core,C-2025-11-25,,approved,
+C004,C,2025-12-15 10:55,DSM,Kusu South,core,C-2025-12-15,,approved,
+C005,C,2025-12-29 16:14,DSM,Unknown,unknown,C-2025-12-29,,review,
+C006,C,2026-08-31 12:45,DSM,NSRCC,eastern,C-2026-08-31,,review,Photo time; hookup possibly 30 min earlier; year assumed
